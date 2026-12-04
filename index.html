@@ -4,136 +4,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MediCare Clinic Management System</title>
+<title>ScholarTrack - Scholarship Management System</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#243247}
-.sidebar{position:fixed;left:0;top:0;width:235px;height:100vh;background:#142b4a;color:white;padding:25px 15px}
-.brand{font-size:21px;font-weight:bold;padding:10px;margin-bottom:35px}
-.brand span{color:#55d6c2}
-.nav{display:block;width:100%;padding:14px;border:0;background:none;color:#d5e2f2;text-align:left;border-radius:8px;margin:7px 0;cursor:pointer;font-size:15px}
-.nav:hover,.nav.active{background:#24466e;color:white}
-.main{margin-left:235px;padding:30px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#26364a}
+.sidebar{position:fixed;top:0;left:0;width:245px;height:100vh;background:#172b4d;color:white;padding:24px 15px}
+.brand{font-size:21px;font-weight:bold;margin:8px 8px 35px}
+.brand span{color:#62d6c4}
+.nav{display:block;width:100%;padding:14px;border:0;background:none;color:#d6e1f0;text-align:left;border-radius:8px;margin:7px 0;cursor:pointer;font-size:15px}
+.nav:hover,.nav.active{background:#2b4b75;color:white}
+.main{margin-left:245px;padding:30px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:25px}
 .top h1{margin:0;font-size:27px}
-.muted{color:#8190a4;font-size:13px;margin-top:7px}
-.panel{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #1b365010;margin-bottom:22px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:22px}
-.stat{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #1b365010}
-.stat p{color:#8190a4;margin:0 0 12px}
-.stat h2{margin:0;font-size:29px;color:#183b61}
+.muted{color:#8593a6;font-size:13px;margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat,.panel{background:white;border-radius:12px;padding:22px;box-shadow:0 3px 15px #1b365010}
+.stat p{color:#8290a3;margin:0 0 12px}
+.stat h2{margin:0;font-size:29px;color:#203e68}
+.panel{margin-bottom:22px}
 button{cursor:pointer}
-.primary{background:#167caa;color:white;border:0;padding:11px 17px;border-radius:7px;font-weight:bold}
-.primary:hover{background:#105f86}
-.danger{background:#ffe9e9;color:#c03939;border:0;padding:8px 10px;border-radius:6px}
-.edit{background:#e5f3ff;color:#176b9c;border:0;padding:8px 10px;border-radius:6px}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #edf0f4;font-size:14px}
-th{color:#718096;background:#f8fafc}
+.primary{background:#2465a8;color:white;border:0;padding:11px 17px;border-radius:7px;font-weight:bold}
+.primary:hover{background:#174c85}
+.danger{background:#ffe9e9;color:#bd3c3c;border:0;padding:8px 10px;border-radius:6px}
+.edit{background:#e6f2ff;color:#17649c;border:0;padding:8px 10px;border-radius:6px}
+.approve{background:#e1f6e9;color:#187548;border:0;padding:8px 10px;border-radius:6px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #edf0f4;font-size:14px}
+th{background:#f8fafc;color:#718096}
 .table-wrap{overflow-x:auto}
-input,select{padding:11px;border:1px solid #dce3eb;border-radius:7px;width:100%;font-size:14px;margin:6px 0 14px}
+input,select,textarea{padding:11px;border:1px solid #dce3eb;border-radius:7px;width:100%;font-size:14px;margin:6px 0 14px;font-family:inherit}
+textarea{min-height:75px;resize:vertical}
 label{font-size:13px;font-weight:bold;color:#526174}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .modal{display:none;position:fixed;inset:0;background:#0008;z-index:5;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:white;padding:25px;border-radius:13px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.modal-box{background:white;padding:25px;border-radius:13px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
 .modal-box h2{margin-top:0}
-.actions{display:flex;gap:7px}
-.tag{background:#e1f6ef;color:#18835f;padding:6px 9px;border-radius:20px;font-size:12px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;padding:6px 9px;border-radius:20px;font-size:12px;font-weight:bold;background:#edf0f5;color:#526174}
+.tag.Approved{background:#e1f6e9;color:#187548}
+.tag.Pending{background:#fff3d9;color:#956000}
+.tag.Rejected{background:#ffe6e6;color:#b33131}
 .section{display:none}
 .section.active{display:block}
-.empty{text-align:center;padding:30px;color:#8190a4}
+.empty{text-align:center;padding:30px;color:#8290a3}
+.search{max-width:300px}
 @media(max-width:850px){
-.sidebar{width:100%;height:auto;position:relative;padding:12px;display:flex;flex-wrap:wrap;gap:4px}
+.sidebar{position:relative;width:100%;height:auto;padding:12px;display:flex;flex-wrap:wrap;gap:4px}
 .brand{width:100%;margin:0 0 8px}
 .nav{width:auto;padding:10px;font-size:13px}
 .main{margin-left:0;padding:17px}
 .stats{grid-template-columns:1fr 1fr}
 }
 @media(max-width:480px){.form-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}}
+@media print{
+.sidebar,.no-print,button{display:none!important}
+.main{margin:0;padding:10px}
+.section{display:none!important}
+#reports{display:block!important}
+}
 </style>
 </head>
 <body>
-
 <aside class="sidebar">
-<div class="brand">✚ MediCare <span>Clinic</span></div>
+<div class="brand">✦ Scholar<span>Track</span></div>
 <button class="nav active" data-page="dashboard">▦ Dashboard</button>
-<button class="nav" data-page="patients">♙ Patients</button>
-<button class="nav" data-page="doctors">⚕ Doctors</button>
-<button class="nav" data-page="appointments">▣ Appointments</button>
-<button class="nav" data-page="reports">▤ Reports</button>
+<button class="nav" data-page="students">♙ Students</button>
+<button class="nav" data-page="scholarships">✦ Scholarships</button>
+<button class="nav" data-page="applications">▤ Applications</button>
+<button class="nav" data-page="reports">▥ Reports</button>
 </aside>
 
 <main class="main">
 <header class="top">
-<div>
-<h1 id="pageTitle">Dashboard</h1>
-<p class="muted">Clinic Management System</p>
-</div>
+<div><h1 id="pageTitle">Dashboard</h1>
+<p class="muted">Student Scholarship Application Management System</p></div>
 <div id="today"></div>
 </header>
 
 <section id="dashboard" class="section active">
 <div class="stats">
-<div class="stat"><p>Total Patients</p><h2 id="patientCount">0</h2></div>
-<div class="stat"><p>Total Doctors</p><h2 id="doctorCount">0</h2></div>
-<div class="stat"><p>Appointments</p><h2 id="appointmentCount">0</h2></div>
-<div class="stat"><p>Pending</p><h2 id="pendingCount">0</h2></div>
+<div class="stat"><p>Total Students</p><h2 id="studentCount">0</h2></div>
+<div class="stat"><p>Scholarship Programs</p><h2 id="scholarshipCount">0</h2></div>
+<div class="stat"><p>Total Applications</p><h2 id="applicationCount">0</h2></div>
+<div class="stat"><p>Approved Applications</p><h2 id="approvedCount">0</h2></div>
 </div>
 <div class="panel">
-<h3>Welcome to MediCare Clinic</h3>
-<p class="muted">Manage your demo patient records, doctors, and appointments in one place.</p>
+<h3>Welcome to ScholarTrack</h3>
+<p class="muted">Manage student information, scholarship programs, and applications in one place.</p>
 </div>
 <div class="panel">
-<h3>Recent Appointments</h3>
+<h3>Recent Applications</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
-<tbody id="recentAppointments"></tbody>
+<thead><tr><th>Student</th><th>Scholarship</th><th>Date</th><th>Status</th></tr></thead>
+<tbody id="recentRows"></tbody>
 </table></div>
 </div>
 </section>
 
-<section id="patients" class="section">
+<section id="students" class="section">
 <div class="panel">
-<div class="top"><div><h3>Patient Records</h3><p class="muted">Manage clinic patients</p></div>
-<button class="primary" onclick="openForm('patients')">+ Add Patient</button></div>
-<input id="patientSearch" placeholder="Search patient..." oninput="renderPatients()">
+<div class="top"><div><h3>Student Records</h3><p class="muted">Manage registered students</p></div>
+<button class="primary no-print" onclick="openForm('students')">+ Add Student</button></div>
+<input class="search" id="studentSearch" placeholder="Search student..." oninput="renderStudents()">
 <div class="table-wrap"><table>
-<thead><tr><th>Name</th><th>Age</th><th>Contact</th><th>Actions</th></tr></thead>
-<tbody id="patientRows"></tbody>
+<thead><tr><th>Student Name</th><th>Student ID</th><th>Course</th><th>Year</th><th>Actions</th></tr></thead>
+<tbody id="studentRows"></tbody>
 </table></div>
 </div>
 </section>
 
-<section id="doctors" class="section">
+<section id="scholarships" class="section">
 <div class="panel">
-<div class="top"><div><h3>Doctor Records</h3><p class="muted">Manage clinic doctors</p></div>
-<button class="primary" onclick="openForm('doctors')">+ Add Doctor</button></div>
+<div class="top"><div><h3>Scholarship Programs</h3><p class="muted">Manage available scholarships</p></div>
+<button class="primary no-print" onclick="openForm('scholarships')">+ Add Scholarship</button></div>
 <div class="table-wrap"><table>
-<thead><tr><th>Name</th><th>Specialization</th><th>Contact</th><th>Actions</th></tr></thead>
-<tbody id="doctorRows"></tbody>
+<thead><tr><th>Scholarship Name</th><th>Amount</th><th>Description</th><th>Actions</th></tr></thead>
+<tbody id="scholarshipRows"></tbody>
 </table></div>
 </div>
 </section>
 
-<section id="appointments" class="section">
+<section id="applications" class="section">
 <div class="panel">
-<div class="top"><div><h3>Appointment Records</h3><p class="muted">Schedule and manage appointments</p></div>
-<button class="primary" onclick="openForm('appointments')">+ Add Appointment</button></div>
+<div class="top"><div><h3>Scholarship Applications</h3><p class="muted">Review and manage student applications</p></div>
+<button class="primary no-print" onclick="openForm('applications')">+ New Application</button></div>
 <div class="table-wrap"><table>
-<thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
-<tbody id="appointmentRows"></tbody>
+<thead><tr><th>Student</th><th>Scholarship</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="applicationRows"></tbody>
 </table></div>
 </div>
 </section>
 
 <section id="reports" class="section">
 <div class="panel">
-<h3>Clinic Summary Report</h3>
-<p>Total Patients: <b id="reportPatients">0</b></p>
-<p>Total Doctors: <b id="reportDoctors">0</b></p>
-<p>Total Appointments: <b id="reportAppointments">0</b></p>
-<p>Pending Appointments: <b id="reportPending">0</b></p>
-<button class="primary" onclick="window.print()">Print Report</button>
+<h2>Scholarship Summary Report</h2>
+<p>Total Students: <b id="rStudents">0</b></p>
+<p>Scholarship Programs: <b id="rScholarships">0</b></p>
+<p>Total Applications: <b id="rApplications">0</b></p>
+<p>Approved: <b id="rApproved">0</b></p>
+<p>Pending: <b id="rPending">0</b></p>
+<p>Rejected: <b id="rRejected">0</b></p>
+<button class="primary no-print" onclick="window.print()">Print Report</button>
 </div>
 </section>
 </main>
@@ -144,26 +155,20 @@ label{font-size:13px;font-weight:bold;color:#526174}
 <form id="recordForm">
 <div id="formFields"></div>
 <div class="actions">
-<button type="submit" class="primary">Save Record</button>
-<button type="button" class="danger" onclick="closeForm()">Cancel</button>
+<button class="primary" type="submit">Save Record</button>
+<button class="danger" type="button" onclick="closeForm()">Cancel</button>
 </div>
 </form>
 </div>
 </div>
 
 <script>
-const load = key => JSON.parse(localStorage.getItem(key)||"[]");
-const save = (key,data) => localStorage.setItem(key,JSON.stringify(data));
-
-let patients=load("mc_patients");
-let doctors=load("mc_doctors");
-let appointments=load("mc_appointments");
-let currentType="";
-let editingId=null;
-
-const id=()=>Date.now().toString()+Math.random().toString(16).slice(2,6);
+const load=k=>JSON.parse(localStorage.getItem("st_"+k)||"[]");
+const save=(k,v)=>localStorage.setItem("st_"+k,JSON.stringify(v));
+let students=load("students"),scholarships=load("scholarships"),applications=load("applications");
+let currentType="",editingId=null;
+const makeId=()=>Date.now().toString()+Math.random().toString(16).slice(2,7);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today=new Date().toISOString().slice(0,10);
 document.getElementById("today").textContent=new Date().toLocaleDateString();
 
 document.querySelectorAll(".nav").forEach(btn=>{
@@ -179,44 +184,46 @@ refresh();
 
 function openForm(type,recordId=null){
 currentType=type;editingId=recordId;
-const data=type==="patients"?patients:type==="doctors"?doctors:appointments;
-const record=recordId?data.find(x=>x.id===recordId):{};
+const data=type==="students"?students:type==="scholarships"?scholarships:applications;
+const r=recordId?data.find(x=>x.id===recordId):{};
 document.getElementById("formTitle").textContent=(recordId?"Edit ":"Add ")+type.slice(0,-1);
-let fields="";
-const field=(name,label,type="text",value="")=>`
-<div><label>${label}</label><input name="${name}" type="${type}" value="${safe(value)}" required></div>`;
-if(type==="patients"){
-fields=`<div class="form-grid">
-${field("name","Full Name","text",record.name)}
-${field("age","Age","number",record.age)}
-${field("contact","Contact Number","tel",record.contact)}
-${field("email","Email Address","email",record.email)}
+const field=(name,label,inputType="text",value="")=>`<div><label>${label}</label><input name="${name}" type="${inputType}" value="${safe(value)}" required></div>`;
+let html="";
+if(type==="students"){
+html=`<div class="form-grid">
+${field("name","Full Name","text",r.name)}
+${field("studentId","Student ID","text",r.studentId)}
+${field("email","Email Address","email",r.email)}
+${field("course","Course / Program","text",r.course)}
+${field("year","Year Level","text",r.year)}
+${field("contact","Contact Number","tel",r.contact)}
 </div>`;
 }
-if(type==="doctors"){
-fields=`<div class="form-grid">
-${field("name","Doctor Name","text",record.name)}
-${field("specialization","Specialization","text",record.specialization)}
-${field("contact","Contact Number","tel",record.contact)}
+if(type==="scholarships"){
+html=`<div class="form-grid">
+${field("name","Scholarship Name","text",r.name)}
+${field("amount","Grant Amount (PHP)","number",r.amount)}
+<div style="grid-column:1/-1"><label>Description / Eligibility</label>
+<textarea name="description" required>${safe(r.description||"")}</textarea></div>
 </div>`;
 }
-if(type==="appointments"){
-fields=`<div class="form-grid">
-<div><label>Patient</label><select name="patientId" required>
-<option value="">Select patient</option>
-${patients.map(p=>`<option value="${safe(p.id)}" ${record.patientId===p.id?"selected":""}>${safe(p.name)}</option>`).join("")}
+if(type==="applications"){
+html=`<div class="form-grid">
+<div><label>Student</label><select name="studentId" required>
+<option value="">Select student</option>
+${students.map(s=>`<option value="${safe(s.id)}" ${r.studentId===s.id?"selected":""}>${safe(s.name)} (${safe(s.studentId)})</option>`).join("")}
 </select></div>
-<div><label>Doctor</label><select name="doctorId" required>
-<option value="">Select doctor</option>
-${doctors.map(d=>`<option value="${safe(d.id)}" ${record.doctorId===d.id?"selected":""}>${safe(d.name)}</option>`).join("")}
+<div><label>Scholarship Program</label><select name="scholarshipId" required>
+<option value="">Select scholarship</option>
+${scholarships.map(s=>`<option value="${safe(s.id)}" ${r.scholarshipId===s.id?"selected":""}>${safe(s.name)}</option>`).join("")}
 </select></div>
-${field("date","Appointment Date","date",record.date||today)}
-${field("time","Appointment Time","time",record.time)}
-<div><label>Status</label><select name="status">
-${["Pending","Approved","Completed","Cancelled"].map(s=>`<option ${record.status===s?"selected":""}>${s}</option>`).join("")}
-</select></div></div>`;
+${field("date","Application Date","date",r.date||new Date().toISOString().slice(0,10))}
+<div><label>Application Status</label><select name="status">
+${["Pending","Approved","Rejected"].map(s=>`<option ${r.status===s?"selected":""}>${s}</option>`).join("")}
+</select></div>
+</div>`;
 }
-document.getElementById("formFields").innerHTML=fields;
+document.getElementById("formFields").innerHTML=html;
 document.getElementById("modal").style.display="flex";
 }
 function closeForm(){document.getElementById("modal").style.display="none";}
@@ -224,64 +231,67 @@ function closeForm(){document.getElementById("modal").style.display="none";}
 document.getElementById("recordForm").onsubmit=e=>{
 e.preventDefault();
 const values=Object.fromEntries(new FormData(e.target).entries());
-const data=currentType==="patients"?patients:currentType==="doctors"?doctors:appointments;
+const data=currentType==="students"?students:currentType==="scholarships"?scholarships:applications;
 if(editingId){
 const index=data.findIndex(x=>x.id===editingId);
 data[index]={...data[index],...values};
-}else data.push({id:id(),...values});
-save("mc_"+currentType,data);
+}else data.push({id:makeId(),...values});
+save(currentType,data);
 closeForm();refresh();
 };
 
-function removeRecord(type,recordId){
+function removeRecord(type,id){
 if(!confirm("Are you sure you want to delete this record?"))return;
-if(type==="patients"){
-if(appointments.some(a=>a.patientId===recordId)){alert("Cannot delete: this patient has appointments.");return;}
-patients=patients.filter(x=>x.id!==recordId);
-}else if(type==="doctors"){
-if(appointments.some(a=>a.doctorId===recordId)){alert("Cannot delete: this doctor has appointments.");return;}
-doctors=doctors.filter(x=>x.id!==recordId);
-}else appointments=appointments.filter(x=>x.id!==recordId);
-save("mc_"+type,type==="patients"?patients:type==="doctors"?doctors:appointments);
+if(type==="students"){
+if(applications.some(a=>a.studentId===id)){alert("This student has applications. Delete those applications first.");return;}
+students=students.filter(x=>x.id!==id);
+}else if(type==="scholarships"){
+if(applications.some(a=>a.scholarshipId===id)){alert("This scholarship has applications. Delete those applications first.");return;}
+scholarships=scholarships.filter(x=>x.id!==id);
+}else applications=applications.filter(x=>x.id!==id);
+save(type,type==="students"?students:type==="scholarships"?scholarships:applications);
 refresh();
 }
-function nameOfPatient(id){return patients.find(p=>p.id===id)?.name||"Unknown";}
-function nameOfDoctor(id){return doctors.find(d=>d.id===id)?.name||"Unknown";}
+function studentName(id){return students.find(x=>x.id===id)?.name||"Unknown";}
+function scholarshipName(id){return scholarships.find(x=>x.id===id)?.name||"Unknown";}
 
-function renderPatients(){
-const search=(document.getElementById("patientSearch")?.value||"").toLowerCase();
-document.getElementById("patientRows").innerHTML=patients.filter(p=>p.name.toLowerCase().includes(search)).map(p=>`
-<tr><td>${safe(p.name)}</td><td>${safe(p.age)}</td><td>${safe(p.contact)}</td>
-<td><div class="actions"><button class="edit" onclick="openForm('patients','${p.id}')">Edit</button>
-<button class="danger" onclick="removeRecord('patients','${p.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No patients found.</td></tr>';
+function renderStudents(){
+const q=(document.getElementById("studentSearch")?.value||"").toLowerCase();
+document.getElementById("studentRows").innerHTML=students.filter(s=>(s.name+" "+s.studentId+" "+s.course).toLowerCase().includes(q)).map(s=>`
+<tr><td>${safe(s.name)}</td><td>${safe(s.studentId)}</td><td>${safe(s.course)}</td><td>${safe(s.year)}</td>
+<td><div class="actions"><button class="edit" onclick="openForm('students','${s.id}')">Edit</button>
+<button class="danger" onclick="removeRecord('students','${s.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No student records found.</td></tr>';
 }
-function renderDoctors(){
-document.getElementById("doctorRows").innerHTML=doctors.map(d=>`
-<tr><td>${safe(d.name)}</td><td>${safe(d.specialization)}</td><td>${safe(d.contact)}</td>
-<td><div class="actions"><button class="edit" onclick="openForm('doctors','${d.id}')">Edit</button>
-<button class="danger" onclick="removeRecord('doctors','${d.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No doctors added.</td></tr>';
+function renderScholarships(){
+document.getElementById("scholarshipRows").innerHTML=scholarships.map(s=>`
+<tr><td>${safe(s.name)}</td><td>₱${Number(s.amount).toLocaleString("en-PH")}</td><td>${safe(s.description)}</td>
+<td><div class="actions"><button class="edit" onclick="openForm('scholarships','${s.id}')">Edit</button>
+<button class="danger" onclick="removeRecord('scholarships','${s.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No scholarship programs added.</td></tr>';
 }
-function renderAppointments(){
-document.getElementById("appointmentRows").innerHTML=appointments.map(a=>`
-<tr><td>${safe(nameOfPatient(a.patientId))}</td><td>${safe(nameOfDoctor(a.doctorId))}</td>
-<td>${safe(a.date)}</td><td>${safe(a.time)}</td><td><span class="tag">${safe(a.status)}</span></td>
-<td><div class="actions"><button class="edit" onclick="openForm('appointments','${a.id}')">Edit</button>
-<button class="danger" onclick="removeRecord('appointments','${a.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No appointments scheduled.</td></tr>';
+function renderApplications(){
+document.getElementById("applicationRows").innerHTML=applications.map(a=>`
+<tr><td>${safe(studentName(a.studentId))}</td><td>${safe(scholarshipName(a.scholarshipId))}</td><td>${safe(a.date)}</td>
+<td><span class="tag ${safe(a.status)}">${safe(a.status)}</span></td>
+<td><div class="actions"><button class="edit" onclick="openForm('applications','${a.id}')">Edit</button>
+<button class="danger" onclick="removeRecord('applications','${a.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No applications found.</td></tr>';
 }
 function refresh(){
-patients=load("mc_patients");doctors=load("mc_doctors");appointments=load("mc_appointments");
-const pending=appointments.filter(a=>a.status==="Pending").length;
-document.getElementById("patientCount").textContent=patients.length;
-document.getElementById("doctorCount").textContent=doctors.length;
-document.getElementById("appointmentCount").textContent=appointments.length;
-document.getElementById("pendingCount").textContent=pending;
-document.getElementById("reportPatients").textContent=patients.length;
-document.getElementById("reportDoctors").textContent=doctors.length;
-document.getElementById("reportAppointments").textContent=appointments.length;
-document.getElementById("reportPending").textContent=pending;
-renderPatients();renderDoctors();renderAppointments();
-document.getElementById("recentAppointments").innerHTML=appointments.slice(-5).reverse().map(a=>`
-<tr><td>${safe(nameOfPatient(a.patientId))}</td><td>${safe(nameOfDoctor(a.doctorId))}</td><td>${safe(a.date)}</td><td>${safe(a.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No appointments yet.</td></tr>';
+students=load("students");scholarships=load("scholarships");applications=load("applications");
+const count=status=>applications.filter(a=>a.status===status).length;
+const approved=count("Approved"),pending=count("Pending"),rejected=count("Rejected");
+document.getElementById("studentCount").textContent=students.length;
+document.getElementById("scholarshipCount").textContent=scholarships.length;
+document.getElementById("applicationCount").textContent=applications.length;
+document.getElementById("approvedCount").textContent=approved;
+document.getElementById("rStudents").textContent=students.length;
+document.getElementById("rScholarships").textContent=scholarships.length;
+document.getElementById("rApplications").textContent=applications.length;
+document.getElementById("rApproved").textContent=approved;
+document.getElementById("rPending").textContent=pending;
+document.getElementById("rRejected").textContent=rejected;
+renderStudents();renderScholarships();renderApplications();
+document.getElementById("recentRows").innerHTML=applications.slice(-5).reverse().map(a=>`
+<tr><td>${safe(studentName(a.studentId))}</td><td>${safe(scholarshipName(a.scholarshipId))}</td><td>${safe(a.date)}</td><td><span class="tag ${safe(a.status)}">${safe(a.status)}</span></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No applications yet.</td></tr>';
 }
 refresh();
 </script>
